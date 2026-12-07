@@ -430,3 +430,13 @@ footer {
     height: 240px;
   }
 }
+
+.gallery figure.tall img {
+  height: 440px;
+}
+
+@media (max-width: 520px) {
+  .gallery figure.tall img {
+    height: 420px;
+  }
+}
