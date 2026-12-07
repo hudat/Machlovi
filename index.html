@@ -61,7 +61,7 @@
           "height": 848,
           "caption": "Machulu village in the mountains of Pakistan"
         },
-        "dateModified": "2026-12-07",
+        "dateModified": "2026-12-07T12:00:00+00:00",
         "inLanguage": "en"
       },
       {
@@ -84,6 +84,7 @@
         "@type": "Person",
         "@id": "https://machlovi.com/#enayatullah",
         "name": "Enayatullah Machlovi",
+        "birthDate": "1958",
         "description": "Creator of the Machlovi (pronounced Much-Lo-Vee) family name, meaning “from Machulu.”",
         "birthPlace": { "@id": "https://machlovi.com/#machulu" },
         "parent": { "@id": "https://machlovi.com/#abdul-ghafoor" }
@@ -112,6 +113,8 @@
         "@type": "Person",
         "@id": "https://machlovi.com/#husam",
         "name": "Husam Machlovi",
+        "url": "https://husammachlovi.com/",
+        "sameAs": ["https://husammachlovi.com/"],
         "relatedTo": { "@id": "https://machlovi.com/#enayatullah" }
       }
     ]
@@ -266,6 +269,17 @@
       color: var(--accent);
     }
 
+    a.accent {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a.accent:hover,
+    a.accent:focus-visible {
+      text-decoration-thickness: 2px;
+    }
+
     .columns {
       display: grid;
       grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -383,7 +397,7 @@
           <div><dt>Meaning</dt><dd>From Machulu</dd></div>
           <div><dt>Pronunciation</dt><dd>Much-Lo-Vee</dd></div>
           <div><dt>Origin</dt><dd>Machulu, Ghanche, Gilgit-Baltistan, Pakistan</dd></div>
-          <div><dt>Created by</dt><dd>Enayatullah Machlovi</dd></div>
+          <div><dt>Created by</dt><dd>Enayatullah Machlovi (b.&nbsp;1958)</dd></div>
         </dl>
       </header>
 
@@ -393,7 +407,7 @@
           The story of the <span class="accent">Machlovi</span> name begins in
           <span class="accent">Machulu</span>, a village in the mountains of
           the Ghanche Valley in Gilgit-Baltistan, Pakistan. From that place came
-          <span class="accent">Enayatullah Machlovi</span>, who chose to shape a
+          <span class="accent">Enayatullah Machlovi</span> (born 1958), who chose to shape a
           new family name that quietly said what it meant:
           <span class="accent">from Machulu</span>.
         </p>
@@ -419,7 +433,7 @@
               family and into a smaller, tighter line. Among his heirs are
               <span class="accent">Isam Machlovi</span>
               <span class="muted">(rest in peace)</span>
-              and <span class="accent">Husam Machlovi</span>, who continue to
+              and <a class="accent" href="https://husammachlovi.com/">Husam Machlovi</a>, who continue to
               carry the name forward.
             </p>
             <p>
