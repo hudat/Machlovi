@@ -11,7 +11,7 @@
   <link rel="canonical" href="https://machlovi.com/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="The Machlovi Family" />
-  <meta name="theme-color" content="#f5f5f7" />
+  <meta name="theme-color" content="#f3f1ec" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
@@ -61,7 +61,7 @@
           "height": 848,
           "caption": "Machulu village in the mountains of Pakistan"
         },
-        "dateModified": "2026-12-07T12:00:00+00:00",
+        "dateModified": "2026-12-07T18:00:00+00:00",
         "inLanguage": "en"
       },
       {
@@ -75,6 +75,7 @@
           "addressRegion": "Gilgit-Baltistan",
           "addressCountry": "PK"
         },
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Machulu%2C+Ghanche%2C+Gilgit-Baltistan%2C+Pakistan",
         "containedInPlace": {
           "@type": "AdministrativeArea",
           "name": "Ghanche District, Gilgit-Baltistan, Pakistan"
@@ -120,31 +121,45 @@
     ]
   }
   </script>
+  <script>
+    // Apply saved theme before first paint (avoids a light flash for dark-mode visitors)
+    if (localStorage.getItem("machlovi-theme") === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  </script>
   <style>
     :root {
       /* Light theme (default) */
-      --bg: #f5f5f7;
-      --bg-alt: #ffffff;
-      --fg: #111111;
-      --muted: #6b6b75;
-      --accent: #b57a00;
+      --bg: #f3f1ec;
+      --bg-alt: #fbfaf7;
+      --fg: #16140f;
+      --muted: #5f5d66;
+      --accent: #8a5a00;
+      --rule: rgba(138, 90, 0, 0.18);
       --card-bg: #ffffff;
       --card-border: rgba(0, 0, 0, 0.06);
       --card-shadow: 0 24px 60px rgba(0, 0, 0, 0.06);
+      --chip-bg: rgba(0, 0, 0, 0.03);
+      --chip-border: rgba(0, 0, 0, 0.08);
       --max-width: 720px;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+        Georgia, serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     [data-theme="dark"] {
-      /* Dark theme */
       --bg: #050509;
       --bg-alt: #0b0b12;
-      --fg: #f4f4f4;
-      --muted: #8f8f9a;
+      --fg: #f1efe9;
+      --muted: #a09fa8;
       --accent: #f4d78c;
-      --card-bg: linear-gradient(135deg, #080810, #030307);
+      --rule: rgba(244, 215, 140, 0.16);
+      --card-bg: linear-gradient(135deg, #0a0a12, #040408);
       --card-border: rgba(244, 215, 140, 0.12);
       --card-shadow: 0 24px 60px rgba(0, 0, 0, 0.7),
         0 0 0 1px rgba(255, 255, 255, 0.02);
+      --chip-bg: rgba(255, 255, 255, 0.04);
+      --chip-border: rgba(255, 255, 255, 0.1);
     }
 
     * {
@@ -154,8 +169,7 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-        "Segoe UI", sans-serif;
+      font-family: var(--serif);
       background: radial-gradient(circle at 10% 0%, var(--bg-alt) 0, var(--bg) 55%);
       color: var(--fg);
       line-height: 1.7;
@@ -177,82 +191,149 @@
       border-radius: 18px;
       border: 1px solid var(--card-border);
       box-shadow: var(--card-shadow);
-      padding: 30px 26px 26px;
+      padding: 16px 30px 28px;
       position: relative;
       overflow: hidden;
-    }
-
-    main::before {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      background:
-        radial-gradient(circle at 0 0, rgba(244, 215, 140, 0.07), transparent 55%),
-        radial-gradient(circle at 100% 0, rgba(117, 161, 255, 0.06), transparent 55%);
-      mix-blend-mode: screen;
-      opacity: 0.9;
-      pointer-events: none;
     }
 
     header {
       position: relative;
-      margin-bottom: 26px;
+      margin-bottom: 8px;
     }
 
     .hero-image {
-      margin: -6px -10px 18px;
-      border-radius: 14px;
+      margin: 0 -14px 24px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(244, 215, 140, 0.22);
     }
 
     .hero-image img {
       display: block;
       width: 100%;
-      height: 220px;
+      height: 300px;
       object-fit: cover;
-      filter: saturate(1.1) contrast(1.05);
+      object-position: center 28%;
+      filter: saturate(1.08) contrast(1.04);
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
     }
 
     .label {
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      font-size: 0.7rem;
+      font-style: italic;
+      font-size: 1rem;
       color: var(--muted);
-      margin-bottom: 12px;
     }
 
     h1 {
-      font-size: clamp(1.9rem, 3.4vw, 2.4rem);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
+      font-size: clamp(2.4rem, 6vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+      margin: 2px 0 12px;
     }
 
     .subtitle {
+      font-size: 1.12rem;
+      max-width: 520px;
+      color: var(--fg);
+    }
+
+    .subtitle .lede-rest {
       color: var(--muted);
-      font-size: 0.89rem;
-      max-width: 480px;
+    }
+
+    #theme-toggle {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      border: 1px solid var(--chip-border);
+      background: var(--chip-bg);
+      color: var(--muted);
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    #theme-toggle:hover,
+    #theme-toggle:focus-visible {
+      color: var(--fg);
+    }
+
+    #theme-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    #theme-toggle .sun,
+    [data-theme="dark"] #theme-toggle .moon {
+      display: none;
+    }
+
+    [data-theme="dark"] #theme-toggle .sun {
+      display: block;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 22px;
+      margin-top: 22px;
+      padding: 16px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .facts dt {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .facts dd {
+      font-size: 1rem;
+      line-height: 1.45;
+      color: var(--fg);
+    }
+
+    .ipa {
+      display: block;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
     section {
       position: relative;
-      padding-top: 14px;
-      margin-top: 14px;
-      border-top: 1px solid rgba(244, 215, 140, 0.16);
+      padding-top: 22px;
+      margin-top: 22px;
+      border-top: 1px solid var(--rule);
+    }
+
+    header + section {
+      border-top: 0;
+      margin-top: 0;
     }
 
     h2 {
-      font-size: 0.78rem;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.22em;
       color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     p {
-      font-size: 0.95rem;
-      margin-bottom: 0.9rem;
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
       color: var(--fg);
     }
 
@@ -262,101 +343,134 @@
 
     .muted {
       color: var(--muted);
-      font-size: 0.9rem;
     }
 
     .accent {
       color: var(--accent);
     }
 
-    a.accent {
+    a {
+      color: var(--accent);
       text-decoration: underline;
       text-decoration-thickness: 1px;
       text-underline-offset: 3px;
     }
 
-    a.accent:hover,
-    a.accent:focus-visible {
+    a:hover,
+    a:focus-visible {
       text-decoration-thickness: 2px;
     }
 
-    .columns {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-      gap: 18px;
-      margin-top: 4px;
+    /* Lineage timeline */
+    .lineage {
+      list-style: none;
+      margin: 6px 0 20px;
+      position: relative;
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 10px;
+    .lineage li {
+      position: relative;
+      padding: 0 0 20px 30px;
+    }
+
+    .lineage li:last-child {
+      padding-bottom: 0;
+    }
+
+    .lineage li::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 18px;
+      bottom: -4px;
+      width: 1px;
+      background: var(--rule);
+    }
+
+    .lineage li:last-child::before {
+      display: none;
+    }
+
+    .lineage li::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 11px;
+      height: 11px;
       border-radius: 999px;
-      background: rgba(244, 215, 140, 0.06);
-      border: 1px solid rgba(244, 215, 140, 0.2);
+      border: 2px solid var(--accent);
+      background: var(--card-bg);
+    }
+
+    .lineage li.founder::after {
+      background: var(--accent);
+    }
+
+    .lineage .role {
+      display: block;
+      font-family: var(--sans);
       font-size: 0.75rem;
       color: var(--muted);
-      margin-top: 6px;
     }
 
-    .facts {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px 18px;
-      margin-top: 16px;
+    .lineage .name {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.35;
     }
 
-    .facts dt {
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      font-size: 0.66rem;
+    .lineage .note {
+      display: block;
+      font-size: 0.98rem;
       color: var(--muted);
+      line-height: 1.5;
     }
 
-    .facts dd {
-      font-size: 0.9rem;
-      color: var(--fg);
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--accent);
-      box-shadow: 0 0 6px rgba(244, 215, 140, 0.9);
+    .lineage .heirs .name {
+      display: inline;
+      white-space: nowrap;
     }
 
     footer {
       position: relative;
-      margin-top: 18px;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.76rem;
-      color: rgba(143, 143, 154, 0.9);
-    }
-
-    .sig {
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      font-size: 0.7rem;
-      color: rgba(143, 143, 154, 0.9);
+      gap: 6px;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
     @media (max-width: 720px) {
-      main {
-        padding: 22px 18px 20px;
+      .frame {
+        padding: 0;
+        align-items: stretch;
       }
 
-      .columns {
-        grid-template-columns: 1fr;
+      main {
+        border-radius: 0;
+        border: 0;
+        padding: 0 20px 24px;
+      }
+
+      .hero-image {
+        margin: 0 -20px 20px;
+        border-radius: 0;
+      }
+
+      .hero-image img {
+        height: 230px;
       }
 
       footer {
         flex-direction: column;
         align-items: flex-start;
-        gap: 4px;
       }
     }
   </style>
@@ -371,31 +485,25 @@
             <img src="machulu-hero.jpg" alt="Machulu village and the Karakoram peaks in Ghanche, Gilgit-Baltistan, Pakistan" width="1280" height="848" fetchpriority="high" decoding="async" />
           </picture>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px;">
+        <div class="title-row">
           <div>
-            <div class="label">Family Archive</div>
+            <p class="label">A family archive</p>
             <h1>Machlovi</h1>
           </div>
-          <button
-            id="theme-toggle"
-            type="button"
-            aria-label="Toggle light and dark theme"
-            style="border-radius:999px;border:1px solid rgba(0,0,0,0.06);padding:5px 11px;font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;background:rgba(0,0,0,0.03);color:var(--muted);cursor:pointer;white-space:nowrap;"
-          >
-            Light mode
+          <button id="theme-toggle" type="button" aria-label="Switch to dark theme">
+            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           </button>
         </div>
         <p class="subtitle">
-          <strong>Machlovi</strong> means &ldquo;from Machulu.&rdquo; A name shaped in the mountains of Pakistan, carried forward by a small
-          line and then adopted by others who saw themselves in it.
+          <strong>Machlovi</strong> means &ldquo;from Machulu.&rdquo;
+          <span class="lede-rest">A name shaped in the mountains of Pakistan,
+          carried forward by a small line and then adopted by others who saw
+          themselves in it.</span>
         </p>
-        <div class="pill">
-          <span class="dot"></span>
-          Ongoing record &mdash; <span id="year-pill">2026</span>
-        </div>
         <dl class="facts">
           <div><dt>Meaning</dt><dd>From Machulu</dd></div>
-          <div><dt>Pronunciation</dt><dd>Much-Lo-Vee</dd></div>
+          <div><dt>Pronunciation</dt><dd>Much-Lo-Vee <span class="ipa">/mʌtʃ·loʊ·viː/</span></dd></div>
           <div><dt>Origin</dt><dd>Machulu, Ghanche, Gilgit-Baltistan, Pakistan</dd></div>
           <div><dt>Created by</dt><dd>Enayatullah Machlovi (b.&nbsp;1958)</dd></div>
         </dl>
@@ -404,18 +512,12 @@
       <section>
         <h2>Origins</h2>
         <p>
-          The story of the <span class="accent">Machlovi</span> name begins in
-          <span class="accent">Machulu</span>, a village in the mountains of
-          the Ghanche Valley in Gilgit-Baltistan, Pakistan. From that place came
-          <span class="accent">Enayatullah Machlovi</span> (born 1958), who chose to shape a
-          new family name that quietly said what it meant:
-          <span class="accent">from Machulu</span>.
-        </p>
-        <p class="muted">
-          Enayatullah was the son of <span class="accent">Sheikh Abdul Ghafoor</span>
-          and the grandson of <span class="accent">Sheikh Abdul Raheem</span>, a well-known
-          Islamic scholar who studied in New Delhi, India in 1937 and became the first
-          Muslim scholar in the Ghanche Valley in those years.
+          The story of the Machlovi name begins in Machulu, a village in the
+          mountains of the Ghanche Valley in Gilgit-Baltistan, Pakistan
+          (<a href="https://www.google.com/maps/search/?api=1&amp;query=Machulu%2C+Ghanche%2C+Gilgit-Baltistan%2C+Pakistan" rel="noopener">see it on a map</a>).
+          From that place came <span class="accent">Enayatullah Machlovi</span>
+          (born 1958), who chose to shape a new family name that quietly said
+          what it meant: <span class="accent">from Machulu</span>.
         </p>
         <p class="muted">
           The exact dates are less important than the gesture itself: a decision
@@ -425,95 +527,100 @@
       </section>
 
       <section>
-        <div class="columns">
-          <div>
-            <h2>Line</h2>
-            <p>
-              From Enayatullah, the Machlovi name passed first through his
-              family and into a smaller, tighter line. Among his heirs are
-              <span class="accent">Isam Machlovi</span>
-              <span class="muted">(rest in peace)</span>
-              and <a class="accent" href="https://husammachlovi.com/">Husam Machlovi</a>, who continue to
-              carry the name forward.
-            </p>
-            <p>
-              For them, Machlovi is not just a label; it is a reminder that the
-              line begins in Machulu, in the mountains, with a person who chose
-              to name that origin instead of letting it fade into the
-              background.
-            </p>
-          </div>
-          <div>
-            <h2>Echoes</h2>
-            <p class="muted">
-              Since Enayatullah first shaped the name, others have taken it on
-              as well. Some share roots with the original line; some simply
-              found themselves reflected in the sound and story of it.
-            </p>
-            <p>
-              Names travel. They detach, reattach, and gather new meanings. The
-              presence of other Machlovis in the world does not dilute the
-              origin; it shows how a single act of naming can echo far beyond
-              where it started.
-            </p>
-          </div>
-        </div>
+        <h2>Line</h2>
+        <ol class="lineage">
+          <li>
+            <span class="role">Grandfather of Enayatullah</span>
+            <span class="name">Sheikh Abdul Raheem</span>
+            <span class="note">A well-known Islamic scholar who studied in New Delhi, India in 1937 and became the first Muslim scholar in the Ghanche Valley in those years.</span>
+          </li>
+          <li>
+            <span class="role">Father of Enayatullah</span>
+            <span class="name">Sheikh Abdul Ghafoor</span>
+          </li>
+          <li class="founder">
+            <span class="role">Creator of the name &middot; born 1958</span>
+            <span class="name">Enayatullah Machlovi</span>
+            <span class="note">Took the name of his village and made it a family name: Machlovi, &ldquo;from Machulu.&rdquo;</span>
+          </li>
+          <li class="heirs">
+            <span class="role">Heirs who carry the name forward</span>
+            <span class="name">Isam Machlovi</span> <span class="muted">(rest in peace)</span>
+            &middot;
+            <a class="name" href="https://husammachlovi.com/">Husam Machlovi</a>
+          </li>
+        </ol>
+        <p class="muted">
+          For them, Machlovi is not just a label; it is a reminder that the
+          line begins in Machulu, in the mountains, with a person who chose to
+          name that origin instead of letting it fade into the background.
+        </p>
+      </section>
+
+      <section>
+        <h2>Echoes</h2>
+        <p>
+          Since Enayatullah first shaped the name, others have taken it on as
+          well. Some share roots with the original line; some simply found
+          themselves reflected in the sound and story of it.
+        </p>
+        <p class="muted">
+          Names travel. They detach, reattach, and gather new meanings. The
+          presence of other Machlovis in the world does not dilute the origin;
+          it shows how a single act of naming can echo far beyond where it
+          started.
+        </p>
       </section>
 
       <section>
         <h2>Now</h2>
         <p>
           Today, the Machlovi name sits in documents, phone contacts, and quiet
-          family stories that point back to Machulu and to
-          <span class="accent">Enayatullah</span>, whose choice made the name
-          possible in the first place.
+          family stories that point back to Machulu and to Enayatullah, whose
+          choice made the name possible in the first place.
         </p>
         <p class="muted">
           This page is not the whole history. It is just a small marker: a note
           that the name has a place, a maker, and a line that remembers him.
         </p>
+        <p>
+          Know a part of the Machlovi story, or have a photo or document to
+          add? Get in touch with
+          <a href="https://husammachlovi.com/">Husam Machlovi</a>.
+        </p>
       </section>
 
       <footer>
         <div>&copy; <span id="year">2026</span> The Machlovi Family</div>
-        <div class="sig">Machlovi · From Machulu</div>
+        <div>Machlovi &middot; from Machulu</div>
       </footer>
-
-      <script>
-        const y = new Date().getFullYear();
-        document.getElementById("year").textContent = y;
-        document.getElementById("year-pill").textContent = y;
-
-        // Theme toggle
-        (function () {
-          const root = document.documentElement;
-          const btn = document.getElementById("theme-toggle");
-          if (!btn) return;
-
-          const stored = window.localStorage.getItem("machlovi-theme");
-          // Default to light unless user explicitly chose dark earlier
-          const initial = stored || "light";
-
-          function apply(theme) {
-            if (theme === "dark") {
-              root.setAttribute("data-theme", "dark");
-              btn.textContent = "Dark mode";
-            } else {
-              root.removeAttribute("data-theme");
-              btn.textContent = "Light mode";
-            }
-            window.localStorage.setItem("machlovi-theme", theme);
-          }
-
-          apply(initial);
-
-          btn.addEventListener("click", () => {
-            const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
-            apply(current === "dark" ? "light" : "dark");
-          });
-        })();
-      </script>
     </main>
   </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Theme toggle
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("theme-toggle");
+      const meta = document.querySelector('meta[name="theme-color"]');
+
+      function apply(theme) {
+        const dark = theme === "dark";
+        if (dark) root.setAttribute("data-theme", "dark");
+        else root.removeAttribute("data-theme");
+        btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+        if (meta) meta.setAttribute("content", dark ? "#050509" : "#f3f1ec");
+        localStorage.setItem("machlovi-theme", theme);
+      }
+
+      apply(localStorage.getItem("machlovi-theme") || "light");
+
+      btn.addEventListener("click", () => {
+        apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+    })();
+  </script>
 </body>
 </html>
