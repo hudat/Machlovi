@@ -3,14 +3,14 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://machlovi.com/</loc>
-    <lastmod>2026-12-08T02:00:00+00:00</lastmod>
+    <lastmod>2026-12-08T03:00:00+00:00</lastmod>
     <image:image>
       <image:loc>https://machlovi.com/machulu/photos/harvest-path-peaks.jpg</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://machlovi.com/machulu/</loc>
-    <lastmod>2026-12-08T02:00:00+00:00</lastmod>
+    <lastmod>2026-12-08T03:00:00+00:00</lastmod>
     <image:image>
       <image:loc>https://machlovi.com/machulu/photos/mosque-beneath-peaks.jpg</image:loc>
     </image:image>
@@ -69,13 +69,13 @@
       <image:loc>https://machlovi.com/machulu/photos/mountain-and-river-1200.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://machlovi.com/machulu/photos/family-gathering-1200.webp</image:loc>
+      <image:loc>https://machlovi.com/machulu/photos/enayatullah-machlovi-school-opening-machulu-1200.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://machlovi.com/machulu/photos/family-valley-view-1200.webp</image:loc>
+      <image:loc>https://machlovi.com/machulu/photos/enayatullah-machlovi-machulu-1200.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://machlovi.com/machulu/photos/family-above-river-1200.webp</image:loc>
+      <image:loc>https://machlovi.com/machulu/photos/husam-machlovi-machulu-1200.webp</image:loc>
     </image:image>
   </url>
 </urlset>
