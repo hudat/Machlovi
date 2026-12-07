@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://machlovi.com/machulu/</loc>
-    <lastmod>2026-12-07T23:00:00+00:00</lastmod>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
     <image:image>
       <image:loc>https://machlovi.com/machulu/photos/harvest-path-peaks.jpg</image:loc>
     </image:image>
@@ -67,6 +67,15 @@
     </image:image>
     <image:image>
       <image:loc>https://machlovi.com/machulu/photos/mountain-and-river-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://machlovi.com/machulu/photos/family-gathering-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://machlovi.com/machulu/photos/family-valley-view-1200.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://machlovi.com/machulu/photos/family-above-river-1200.webp</image:loc>
     </image:image>
   </url>
 </urlset>
