@@ -135,7 +135,7 @@
       document.documentElement.setAttribute("data-theme", "dark");
     }
   </script>
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=2" />
 </head>
 <body>
   <div class="frame">
@@ -146,9 +146,7 @@
             <source type="image/webp" srcset="/machulu/photos/harvest-path-peaks-700.webp 700w, /machulu/photos/harvest-path-peaks-1200.webp 1200w" sizes="(max-width: 720px) 100vw, 720px" />
             <img src="/machulu/photos/harvest-path-peaks.jpg" alt="A path between harvested fields and fruit trees beneath jagged Karakoram peaks in Machulu" width="1200" height="800" fetchpriority="high" decoding="async" />
           </picture>
-        </div>
-        <div class="title-row">
-          <div>
+          <div class="hero-text">
             <p class="label">A family archive</p>
             <h1>Machlovi</h1>
           </div>
@@ -173,6 +171,23 @@
 
       <section>
         <h2>Origins</h2>
+        <figure class="anatomy" aria-label="How the name is made: Machlo, from the village of Machulu, plus the ending -vi, meaning from, gives Machlovi">
+          <div class="part place">
+            <span class="word">Machlo</span>
+            <span class="gloss">the village<br>Machulu</span>
+          </div>
+          <span class="op" aria-hidden="true">+</span>
+          <div class="part suffix">
+            <span class="word">vi</span>
+            <span class="gloss">&ldquo;of, from&rdquo;</span>
+          </div>
+          <span class="op" aria-hidden="true">=</span>
+          <div class="part whole">
+            <span class="word">Machlovi</span>
+            <span class="gloss">&ldquo;from Machulu&rdquo;</span>
+          </div>
+          <figcaption>The ending <em>-vi</em> follows the South Asian custom of naming a person for where they come from, as in Dehlvi (from Delhi) or Barelvi (from Bareilly).</figcaption>
+        </figure>
         <p>
           The story of the Machlovi name begins in Machulu, a village in the
           mountains of the Ghanche Valley in Gilgit-Baltistan, Pakistan
@@ -193,27 +208,32 @@
         <div class="carousel" aria-roledescription="carousel" aria-label="Photos of Machulu">
           <button type="button" class="car-btn car-prev" aria-label="Previous photos" hidden>&lsaquo;</button>
           <ul class="car-track" tabindex="0">
-            <li class="slide"><a href="https://machulu.com/photos/"><img src="/machulu/photos/mosque-beneath-peaks-700.webp" alt="Khanqah-e-Mualla in Machulu beneath the Karakoram peaks" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">Khanqah-e-Mualla</span></a></li>
-            <li class="slide"><a href="https://machulu.com/photos/"><img src="/machulu/photos/enayatullah-machlovi-school-opening-machulu-700.webp" alt="Enayatullah Machlovi at the grand opening of his school in Machulu, July 2017" width="1200" height="900" loading="lazy" decoding="async" /><span class="slide-cap">Enayatullah at the grand opening of his school</span></a></li>
-            <li class="slide"><a href="https://machulu.com/photos/"><img src="/machulu/photos/village-among-poplars-700.webp" alt="Houses among poplars and orchards in Machulu" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">Houses among the poplars</span></a></li>
-            <li class="slide"><a href="https://machulu.com/photos/"><img src="/machulu/photos/terraced-fields-orchard-700.webp" alt="Terraced fields at harvest in Machulu" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">Terraced fields at harvest</span></a></li>
-            <li class="slide"><a href="https://machulu.com/photos/"><img src="/machulu/photos/enayatullah-machlovi-machulu-700.webp" alt="Enayatullah Machlovi in Machulu, 2017" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">Enayatullah Machlovi</span></a></li>
-            <li class="slide"><a href="https://machulu.com/photos/"><img src="/machulu/photos/covered-lane-700.webp" alt="A covered lane between stone houses in Machulu" width="800" height="1200" loading="lazy" decoding="async" /><span class="slide-cap">A covered lane</span></a></li>
-            <li class="slide"><a href="https://machulu.com/photos/"><img src="/machulu/photos/wooden-gallery-700.webp" alt="A carved wooden gallery open to the valley in Machulu" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">A carved wooden gallery</span></a></li>
-            <li class="slide"><a href="https://machulu.com/photos/"><img src="/machulu/photos/village-below-peaks-700.webp" alt="Machulu below the Karakoram peaks" width="800" height="1200" loading="lazy" decoding="async" /><span class="slide-cap">The village below the peaks</span></a></li>
-            <li class="slide"><a href="https://machulu.com/photos/"><img src="/machulu/photos/house-red-balcony-700.webp" alt="A stone house with a red wooden balcony in Machulu" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">A house with a red balcony</span></a></li>
-            <li class="slide"><a href="https://machulu.com/photos/"><img src="/machulu/photos/river-valley-700.webp" alt="The wide river valley below Machulu" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">The river valley below</span></a></li>
-            <li class="slide"><a href="https://machulu.com/photos/"><img src="/machulu/photos/lamb-700.webp" alt="A lamb in Machulu" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">A lamb</span></a></li>
-            <li class="slide"><a href="https://machulu.com/photos/"><img src="/machulu/photos/husam-machlovi-machulu-700.webp" alt="Husam Machlovi above the valley in Machulu, 2017" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">Husam Machlovi</span></a></li>
-            <li class="slide slide-more"><a href="https://machulu.com/photos/"><span>See all photos of Machulu on machulu.com &rarr;</span></a></li>
+            <li class="slide"><a href="https://machulu.com/photos/" target="_blank" rel="noopener"><img src="/machulu/photos/mosque-beneath-peaks-700.webp" alt="Khanqah-e-Mualla in Machulu beneath the Karakoram peaks" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">Khanqah-e-Mualla</span></a></li>
+            <li class="slide"><a href="https://machulu.com/photos/" target="_blank" rel="noopener"><img src="/machulu/photos/enayatullah-machlovi-school-opening-machulu-700.webp" alt="Enayatullah Machlovi at the grand opening of his school in Machulu, July 2017" width="1200" height="900" loading="lazy" decoding="async" /><span class="slide-cap">Enayatullah at the grand opening of his school</span></a></li>
+            <li class="slide"><a href="https://machulu.com/photos/" target="_blank" rel="noopener"><img src="/machulu/photos/village-among-poplars-700.webp" alt="Houses among poplars and orchards in Machulu" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">Houses among the poplars</span></a></li>
+            <li class="slide"><a href="https://machulu.com/photos/" target="_blank" rel="noopener"><img src="/machulu/photos/terraced-fields-orchard-700.webp" alt="Terraced fields at harvest in Machulu" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">Terraced fields at harvest</span></a></li>
+            <li class="slide"><a href="https://machulu.com/photos/" target="_blank" rel="noopener"><img src="/machulu/photos/enayatullah-machlovi-machulu-700.webp" alt="Enayatullah Machlovi in Machulu, 2017" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">Enayatullah Machlovi</span></a></li>
+            <li class="slide"><a href="https://machulu.com/photos/" target="_blank" rel="noopener"><img src="/machulu/photos/covered-lane-700.webp" alt="A covered lane between stone houses in Machulu" width="800" height="1200" loading="lazy" decoding="async" /><span class="slide-cap">A covered lane</span></a></li>
+            <li class="slide"><a href="https://machulu.com/photos/" target="_blank" rel="noopener"><img src="/machulu/photos/wooden-gallery-700.webp" alt="A carved wooden gallery open to the valley in Machulu" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">A carved wooden gallery</span></a></li>
+            <li class="slide"><a href="https://machulu.com/photos/" target="_blank" rel="noopener"><img src="/machulu/photos/village-below-peaks-700.webp" alt="Machulu below the Karakoram peaks" width="800" height="1200" loading="lazy" decoding="async" /><span class="slide-cap">The village below the peaks</span></a></li>
+            <li class="slide"><a href="https://machulu.com/photos/" target="_blank" rel="noopener"><img src="/machulu/photos/house-red-balcony-700.webp" alt="A stone house with a red wooden balcony in Machulu" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">A house with a red balcony</span></a></li>
+            <li class="slide"><a href="https://machulu.com/photos/" target="_blank" rel="noopener"><img src="/machulu/photos/river-valley-700.webp" alt="The wide river valley below Machulu" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">The river valley below</span></a></li>
+            <li class="slide"><a href="https://machulu.com/photos/" target="_blank" rel="noopener"><img src="/machulu/photos/lamb-700.webp" alt="A lamb in Machulu" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">A lamb</span></a></li>
+            <li class="slide"><a href="https://machulu.com/photos/" target="_blank" rel="noopener"><img src="/machulu/photos/husam-machlovi-machulu-700.webp" alt="Husam Machlovi above the valley in Machulu, 2017" width="1200" height="800" loading="lazy" decoding="async" /><span class="slide-cap">Husam Machlovi</span></a></li>
+            <li class="slide slide-more"><a href="https://machulu.com/photos/" target="_blank" rel="noopener"><span>See all photos of Machulu on machulu.com &rarr;</span></a></li>
           </ul>
           <button type="button" class="car-btn car-next" aria-label="Next photos" hidden>&rsaquo;</button>
         </div>
-        <p>
-          Taken by Husam Machlovi in July 2017. See all the photos, and the
-          village&rsquo;s history, on <a href="https://machulu.com/">machulu.com</a>,
-          Machulu&rsquo;s community and heritage site.
-        </p>
+        <p class="muted small">Photos taken by Husam Machlovi in July 2017.</p>
+        <a class="feature" href="https://machulu.com/" target="_blank" rel="noopener">
+          <img src="/machulu/photos/valley-view-1200.webp" alt="" width="1200" height="800" loading="lazy" decoding="async" />
+          <span class="feature-text">
+            <span class="feature-kicker">The village behind the name</span>
+            <span class="feature-title">machulu.com</span>
+            <span class="feature-desc">Machulu&rsquo;s history, Khanqah-e-Mualla, the village&rsquo;s K2 climbers, how to visit and the full photo archive, all with sources.</span>
+            <span class="feature-cta">Visit machulu.com <span aria-hidden="true">&nearr;</span></span>
+          </span>
+        </a>
       </section>
 
       <section>
@@ -331,6 +351,18 @@
       track.addEventListener("scroll", update, { passive: true });
       window.addEventListener("resize", update);
       update();
+    })();
+  </script>
+  <script>
+    // Fade sections in as they scroll into view (skipped for reduced motion)
+    (function () {
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const els = document.querySelectorAll("main > section");
+      els.forEach((el) => el.classList.add("reveal"));
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -8% 0px" });
+      els.forEach((el) => io.observe(el));
     })();
   </script>
 </body>
